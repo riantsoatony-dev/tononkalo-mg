@@ -1,0 +1,197 @@
+
+
+:root {
+  --night: #597c74;
+  --deep: #111520;
+  --card: #464503;
+  --beige-rose: #f5cfa6;
+  --soft-violet: rgba(124,111,255,0.15);
+  --rose: #e8748a;
+  --text: #d8dbe8;
+  --muted: #BCC7FF;
+}
+
+body {
+  background-color: var(--night);
+  font-family: 'jost', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 20%, rgba(124,111,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(232,116,138,0.08) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 12%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 8%,  rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 30% 60%,rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 22%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+  border-bottom: 1px solid rgba(124,111,255,0.15);
+  animation: slideDown 0.9s ease both;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--beige-rose);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 50px;
+  color: var(--beige-rose);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: bold;
+  text-shadow: 2px 2px 3px rgb(209, 111, 111);
+  text-align: center;
+  padding: 1rem 1rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+pre {
+  margin-top: 20px;
+  margin: 0 auto;
+  width: fit-content;
+  text-align: left;
+  color: var(--beige-rose);
+  opacity: 0.9;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 28px;
+  line-height: 1.8;
+  padding: 1rem 2rem 3rem;
+  position: relative;
+  z-index: 1;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.foot-poete {
+  text-align: right;
+  color: var(--rose);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  margin-right: 2rem;
+  position: relative;
+  z-index: 1;
+
+}
+
+@keyframes slideDown { from { opacity:0; transform:translateY(-24px) } to { opacity:1; transform:none } }
+
+
+/*_____________________________
+Mobile Android (max 364)*/
+@media (max-width: 363px) {
+	body{
+		margin: 0;
+	}
+  nav {
+    padding: 1rem 1.2rem;
+  }
+  .nav-brand { font-size: 1rem; }
+
+  h1 {
+    font-size: 1.5rem;
+    padding: 1rem 0.8rem 0;
+    line-height: 1.3;
+  }
+
+  pre {
+    font-size: 1rem;
+    line-height: 1.9;
+    padding: 0.5rem ;
+    text-align: left;
+  }
+}
+
+
+/* ════════════════════════════
+   MOBILE — iPhone & Android
+   (max 480px)
+   ════════════════════════════ */
+@media (min-width: 364px) and (max-width: 480px) {
+  nav {
+    padding: 1rem 1.2rem;
+  }
+  .nav-brand { font-size: 0.8rem; }
+
+  h1 {
+    font-size: 1.5rem;
+    padding: 1rem 0.8rem 0;
+    line-height: 1.3;
+  }
+
+  pre {
+    font-size: 1rem;
+    line-height: 1.9;
+    padding: 1rem 1rem 2rem;
+    text-align: left;
+  }
+}
+
+/* ════════════════════════════
+   PETITES TABLETTES (481–768px)
+   ════════════════════════════ */
+@media (min-width: 481px) and (max-width: 768px) {
+  nav { 
+  	padding: 1.2rem 2rem; 
+  }
+  .nav-brand { font-size: 1.1rem; }
+
+  h1 { font-size: 2rem; padding: 1rem 1.5rem 0; }
+
+  pre {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    padding: 1rem 1.5rem 2rem;
+  }
+}
+
+/* ════════════════════════════
+   TABLETTES (769–1024px)
+   ════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  nav { padding: 1.5rem 2.5rem; }
+  h1 { font-size: 2.5rem; }
+  pre { font-size: 1.3rem; }
+}
+
+/* ════════════════════════════
+   DESKTOP (1025px+)
+   ════════════════════════════ */
+@media (min-width: 1025px) {
+  h1 { font-size: 50px; }
+  pre { font-size: 28px; }
+}

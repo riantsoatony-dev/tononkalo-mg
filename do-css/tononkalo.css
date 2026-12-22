@@ -1,0 +1,335 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --night: #597c74;
+      --deep: #111520;
+      --card: #464503;
+      --beige-rose: #F2E6D9;
+      --soft-violet: rgba(124,111,255,0.15);
+      --rose: #e8748a;
+      --text: #d8dbe8;
+      --muted: #BCC7FF;
+    }
+
+body{
+  background-color: var(--night);
+  color: var(--text);
+  font-family: 'jost',sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 20%, rgba(124,111,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(232,116,138,0.08) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 12%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 8%,  rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 30% 60%,rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 22%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+  border-bottom: 1px solid rgba(124,111,255,0.15);
+  animation: slideDown 0.9s ease both;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--beige-rose);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-links a {
+  font-weight: 300;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--beige-rose); }
+
+.hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 6rem 4rem;
+  gap: 6rem;
+}
+.hero-text {
+  flex: 1;
+  animation: slideLeft 1s ease 0.3s both;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: capitalize;
+  color: var(--violet);
+  border: 1px solid rgba(124,111,255,0.4);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  margin-bottom: 2rem;
+  background-color: var(--card);  
+  box-shadow:0 0 10px #8597f3;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+h1 .accent {
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--rose);
+}
+.poet-list {
+  list-style: square;
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--card);
+}
+.poet-list li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+.poet-list a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.poet-list a:hover { color: var(--muted); }
+
+.hero-poem {
+  flex: 0 0 340px;
+  animation: slideRight 1s ease 0.5s both;
+  
+}
+.poem-card {
+  background: var(--card);
+  border: 1px solid rgba(124,111,255,0.2);
+  border-radius: 12px;
+  padding: 2.8rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow:0 0 15px #8597f3;
+}
+.poem-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(124,111,255,0.18), transparent 70%);
+  border-radius: 50%;
+}
+.poem-card-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: capitalize;
+  color: var(--rose);
+  margin-bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.poem-card-label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--rose);
+}
+.poem-verses {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+  
+}
+.poem-divider {
+  width: 10rem;
+  height: 1px;
+  background: rgba(124,111,255,0.4);
+  margin: 1.8rem 0;
+}
+.poem-author {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.poem-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 0 0.5rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--violet);
+}
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--beige-rose);
+  text-decoration: none;
+  padding: 0;
+}
+
+footer {
+  position: relative;
+  z-index: 5;
+  padding: 1.5rem 4rem;
+  border-top: 1px solid rgba(124,111,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideUp 0.9s ease 0.8s both;
+}
+footer span {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@keyframes slideDown  { from { opacity:0; transform:translateY(-24px) } to { opacity:1; transform:none } }
+@keyframes slideLeft  { from { opacity:0; transform:translateX(-30px) } to { opacity:1; transform:none } }
+@keyframes slideRight { from { opacity:0; transform:translateX(30px)  } to { opacity:1; transform:none } }
+@keyframes slideUp    { from { opacity:0; transform:translateY(24px)  } to { opacity:1; transform:none } }
+
+/* ════════════════════════════
+   MOBILE — iPhone & Android
+   (max 480px)
+   ════════════════════════════ */
+@media (max-width: 480px) {
+  nav {
+    padding: 1rem 1.2rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nav-brand { font-size: 0.95rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.62rem; letter-spacing: 0.08em; }
+
+  .hero {
+    flex-direction: column;
+    padding: 2rem 1.2rem;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+  .tag { font-size: 0.58rem; padding: 0.3rem 0.8rem; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2rem, 10vw, 2.8rem); margin-bottom: 1rem; }
+
+  .poet-list { padding-left: 1.2rem; }
+  .poet-list li { margin-bottom: 0.9rem; }
+  .name { font-size: 0.95rem; line-height: 1.5; }
+
+  .hero-poem { flex: none; width: 100%; }
+  .poem-card { padding: 1.6rem 1.3rem; }
+  .poem-card-label { font-size: 0.52rem; letter-spacing: 0.18em; margin-bottom: 1.2rem; }
+  .poem-verses { font-size: 0.9rem; line-height: 1.9; }
+  .poem-author { font-size: 0.58rem; }
+  .poem-stats { gap: 1.5rem; margin-top: 1rem; }
+  .stat-number { font-size: 1.1rem; }
+  .stat-label { font-size: 0.58rem; }
+
+  footer {
+    padding: 1rem 1.2rem;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+}
+
+/* ════════════════════════════
+   PETITES TABLETTES (481–768px)
+   iPad mini, Galaxy Tab S
+   ════════════════════════════ */
+@media (min-width: 481px) and (max-width: 768px) {
+  nav { padding: 1.2rem 2rem; }
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { font-size: 0.7rem; }
+
+  .hero {
+    flex-direction: column;
+    padding: 3rem 2rem;
+    gap: 2.5rem;
+  }
+  h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+  .name { font-size: 1.1rem; }
+
+  .hero-poem {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  footer { padding: 1.2rem 2rem; }
+}
+
+/* ════════════════════════════
+   TABLETTES (769–1024px)
+   ════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  nav { padding: 1.5rem 2.5rem; }
+  .hero { padding: 4rem 2.5rem; gap: 3rem; }
+  .hero-poem { flex: 0 0 300px; }
+  .poem-verses { font-size: 1rem; }
+  footer { padding: 1.5rem 2.5rem; }
+}
